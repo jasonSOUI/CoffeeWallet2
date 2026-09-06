@@ -764,7 +764,9 @@
             document.getElementById('statTotalRemaining').innerText = Math.max(0, totalRemaining);
 
             // 依剩餘杯數排序 (用於下方「目前庫存」卡片區)
-            const sortedItems = [...coffeeItems].sort((a, b) => {
+            const sortedItems = [...coffeeItems]
+                .filter(item => Math.max(0, item.total_purchased - item.total_redeemed) > 0)
+                .sort((a, b) => {
                 const remA = Math.max(0, a.total_purchased - a.total_redeemed);
                 const remB = Math.max(0, b.total_purchased - b.total_redeemed);
                 return remB - remA;
@@ -828,11 +830,11 @@
 
             // ☕ B. 渲染所有庫存卡片區 (依照圖片佈局重現)
             const cardsContainer = document.getElementById('cardsContainer');
-            if (coffeeItems.length === 0) {
+            if (sortedItems.length === 0) {
                 cardsContainer.innerHTML = `
                     <div class="col-span-full py-10 text-center glass-card rounded-3xl">
                         <span class="text-3xl">☕</span>
-                        <p class="text-sm font-bold dark:text-stone-300 text-stone-700 mt-1">尚未建立咖啡品項</p>
+                        <p class="text-sm font-bold dark:text-stone-300 text-stone-700 mt-1">目前沒有剩餘杯數的品項</p>
                     </div>
                 `;
                 return;
