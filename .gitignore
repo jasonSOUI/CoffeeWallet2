@@ -12,3 +12,9 @@ skills-lock.json
 .DS_Store
 Thumbs.db
 *.log
+
+# Node & Vite 建置產物
+node_modules/
+dist/
+.stitch/
+*.tsbuildinfo

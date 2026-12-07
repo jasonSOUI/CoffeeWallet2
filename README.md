@@ -1,58 +1,65 @@
-# ☕ CoffeeWallet2 - 超商記杯與取杯紀錄系統
+# ☕ CoffeeWallet v3.0 — Apple Wallet 風格超商寄杯手機應用
 
-一個極簡、質感深色玻璃擬態 (Dark Glassmorphic) 的單頁 Web 應用程式 (SPA)，專為超商/咖啡館「預購記杯與每日領取」設計。
-
-支援部署於 **GitHub Pages**，並以 **Supabase PostgreSQL** 為後端資料庫。
+以 **Stitch** 設計、**Apple Wallet 卡片堆疊風**打造的行動優先（Mobile-First）咖啡寄杯與極速取杯 Web App（PWA）。
+採用 **Vite + React + TypeScript + Tailwind CSS**，支援部署於 **Cloudflare Pages**，並以 **Supabase PostgreSQL**（含原子性 RPC 交易保護）作為後端資料庫。
 
 ---
 
 ## 🌟 核心特色
 
-1. **超商記杯卡片管理**：顯示總預購數、已領取數與剩餘杯數進度條。
-2. **⚡ 每日特快取杯專區**：置頂顯示最近使用過且有剩餘數量的熱門品項，單手一鍵極速扣杯 (-1)。
-3. **🔢 多杯扣除 & 門市備註**：幫同事/朋友一次拿 2 杯以上時，可快選數量並輸入門市名稱。
-4. **✨ 動態新增品項與加購**：隨時新增全新咖啡品項（如「特大拿鐵 30 杯」）或針對舊品項加購。
-5. **🔒 Supabase 安全驗證**：透過 Supabase Anon Key 直連後端資料庫，無需繁瑣設定即可安全存取。
-6. **📜 取杯歷程時間軸與刪除**：記錄每次取杯的時間、數量與備註；每筆歷程資料均可點擊刪除，並自動同步校正與復原剩餘杯數。
+1. **Apple Wallet 卡片堆疊介面**：依咖啡系列（特選／濃萃／美式／拿鐵／特調）呈現不同實體卡片質感，點擊堆疊卡片可切換焦點卡，點擊主卡即展開大字餘額出示畫面。
+2. **⚡ 每日特快取杯**：自動依最近使用紀錄置頂常喝品項，單手一鍵 `-1` 並提供 iOS Bottom Sheet 二次確認防手滑。
+3. **♻️ 已喝完品項展開與再加購**：剩餘為 0 的品項自動收納於「顯示已喝完品項」折疊區，隨時可展開直接「再次加購」，不需重複建立同名品項。
+4. **🛡️ Supabase RPC 原子性交易保護**：提供 `supabase_rpc.sql` 資料庫函式，將「杯數變動」與「歷程寫入／刪除」包在單一 Transaction 中；未執行前也會自動相容降級運作。
+5. **🌗 深／淺色主題與 PWA 支援**：支援深色 OLED 質感與淺色暖瓷風格，並內建 `manifest.json` 方便手機「加入主畫面」。
 
 ---
 
-## 🚀 Supabase 設定步驟 (只需要 2 分鐘)
+## 🚀 本機開發
 
-### 1. 申請與建立專案
-1. 前往 [Supabase 官網](https://supabase.com) 註冊並建立一個免費專案（Free Project）。
-2. 進入專案後，在左側選單點選 **SQL Editor**。
-
-### 2. 執行資料庫建立腳本
-1. 開啟本專案的 `supabase_setup.sql` 檔案並複製全部內容。
-2. 貼入 Supabase 的 **SQL Editor** 並點擊 **Run** 執行。
-3. 執行成功後會自動建立 `coffee_items` 與 `coffee_logs` 兩張表並寫入初始資料。
-
-### 3. 取得 API Key
-1. 在 Supabase 左側選單點選 **Project Settings** -> **API**。
-2. 複製以下兩個值：
-   * **Project URL**（例如：`https://xxxx.supabase.co`）
-   * **anon public Key**（一長串 `eyJhbG...`）
-
----
-
-## 🌐 部署至 GitHub Pages 步驟
-
-1. 在 GitHub 上建立一個新的公開儲存庫（Repository），命名為 `CoffeeWallet2`。
-2. 將本專案的所有檔案（`index.html` 等）推送到 GitHub `main` 分支。
-3. 進入 GitHub Repository 的 **Settings** -> **Pages**。
-4. 在 **Build and deployment** 中，Source 選擇 **Deploy from a branch**，Branch 選擇 `main` / `/(root)`，點擊 **Save**。
-5. 數分鐘後即可取得您的專屬網址，例如：
-   `https://<YOUR_GITHUB_USERNAME>.github.io/CoffeeWallet2/`
-
----
-
-## 🔑 開始使用
-
-首次開啟網頁時，點擊右上方 **⚙️ 設定** 圖示（或在初次連線設定畫面），填入您的 `Supabase URL` 與 `Supabase Anon Key` 即可開始使用！
-
-也可以使用包含設定參數的 URL 進行一鍵設定：
-```text
-https://<YOUR_GITHUB_USERNAME>.github.io/CoffeeWallet2/?setup_url=YOUR_SUPABASE_URL&setup_anon=YOUR_ANON_KEY
+```bash
+npm install
+npm run dev
 ```
 
+建置正式版本：
+
+```bash
+npm run build
+```
+
+---
+
+## 🗄️ Supabase 設定步驟
+
+1. **初次建表**（若為全新專案）：在 Supabase **SQL Editor** 執行 `supabase_setup.sql`。
+2. **升級原子性交易保護（推薦）**：在 Supabase **SQL Editor** 執行 `supabase_rpc.sql`，建立以下 4 個 RPC 函式：
+   - `cw_redeem_coffee`（取杯扣減 + 寫入紀錄）
+   - `cw_topup_coffee`（加購累加 + 寫入紀錄）
+   - `cw_create_coffee_item`（建立品項 + 寫入紀錄）
+   - `cw_delete_coffee_log`（刪除紀錄 + 自動復原杯數）
+
+---
+
+## ☁️ 部署至 Cloudflare Pages
+
+1. 將此分支（`feat/stitch-mobile-ui`）推送至 GitHub。
+2. 登入 **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，選擇 `CoffeeWallet2` 儲存庫。
+3. 設定建置參數：
+   - **Framework preset**：`Vite`
+   - **Build command**：`npm run build`
+   - **Build output directory**：`dist`
+   - **Node version**（選填環境變數）：`NODE_VERSION = 20`（或 `22`）
+4. 點擊 **Save and Deploy**：
+   - Cloudflare Pages 會自動為 `feat/stitch-mobile-ui` 產生專屬的 **Branch Preview URL**，可直接在手機開啟並測試「加入主畫面」。
+   - 專案已內建 `public/_redirects`（`/* /index.html 200`）以支援 SPA 路由。
+
+---
+
+## 🔑 一鍵導入連線設定
+
+支援跨裝置透過網址參數直接寫入連線資訊：
+
+```text
+https://<YOUR_PAGES_DOMAIN>/?setup_url=YOUR_SUPABASE_URL&setup_anon=YOUR_ANON_KEY
+```

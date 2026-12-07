@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode — F. 京都焙茶青瓷 (Kyoto Hojicha & Sage) */
+  --cw-surface: 238 243 239;
+  --cw-surface-lowest: 224 233 226;
+  --cw-surface-low: 255 255 255;
+  --cw-surface-container: 245 249 246;
+  --cw-surface-high: 228 236 230;
+  --cw-surface-bright: 215 227 219;
+  --cw-on-surface: 27 46 38;
+  --cw-on-surface-variant: 92 115 104;
+  --cw-primary: 45 106 79;
+  --cw-primary-container: 27 67 50;
+  --cw-on-primary: 255 255 255;
+  --cw-secondary: 141 110 99;
+  --cw-secondary-container: 237 224 212;
+  --cw-outline-variant: 194 210 200;
+  --cw-danger: 220 38 38;
+  --cw-success: 45 106 79;
+}
+
+html.dark {
+  /* Dark mode — A. 曜石琥珀金 (Obsidian Amber) */
+  --cw-surface: 19 19 21;
+  --cw-surface-lowest: 14 14 16;
+  --cw-surface-low: 28 27 29;
+  --cw-surface-container: 32 31 34;
+  --cw-surface-high: 42 42 44;
+  --cw-surface-bright: 57 57 59;
+  --cw-on-surface: 229 225 228;
+  --cw-on-surface-variant: 219 194 176;
+  --cw-primary: 255 185 95;
+  --cw-primary-container: 202 129 0;
+  --cw-on-primary: 71 42 0;
+  --cw-secondary: 255 182 142;
+  --cw-secondary-container: 171 76 0;
+  --cw-outline-variant: 85 67 54;
+  --cw-danger: 255 180 171;
+  --cw-success: 110 231 183;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: rgb(var(--cw-surface));
+    color: rgb(var(--cw-on-surface));
+    font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pass-card-shadow {
+  box-shadow:
+    0 -6px 20px -4px rgba(0, 0, 0, 0.42),
+    0 14px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+html:not(.dark) .pass-card-shadow {
+  box-shadow:
+    0 -4px 16px -4px rgba(27, 46, 38, 0.1),
+    0 10px 24px -8px rgba(27, 46, 38, 0.15);
+}
+
+.pass-specular {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+html:not(.dark) .pass-specular {
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pb-safe-nav {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.pb-safe-sheet {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
