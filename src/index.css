@@ -105,3 +105,7 @@ html:not(.dark) .pass-specular {
 .pb-safe-sheet {
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
+
+.pt-safe-header {
+  padding-top: calc(12px + env(safe-area-inset-top));
+}

@@ -1,4 +1,4 @@
-import { Coffee, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, Coffee, Plus, Trash2 } from 'lucide-react';
 import type { ThemeMode } from '../hooks/useTheme';
 import { getPassVisualStyle } from '../lib/passStyles';
 import { getRemainingCups, type CoffeeItem, type CoffeeLog } from '../types/coffee';
@@ -49,15 +49,22 @@ export function PassDetailSheet({
     .slice(0, 6);
 
   return (
-    <div className="fixed inset-0 z-50 bg-surface/95 backdrop-blur-xl overflow-y-auto animate-sheet-up">
-      <div className="w-full max-w-[430px] mx-auto min-h-dvh flex flex-col pb-safe-sheet">
-        <header className="sticky top-0 z-30 bg-surface/85 backdrop-blur-xl px-4 py-3 flex items-center justify-between border-b border-outline-variant/15">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.name} 寄杯卡詳情`}
+      className="fixed inset-0 z-50 bg-surface/95 backdrop-blur-xl flex justify-center animate-sheet-up"
+    >
+      <div className="w-full max-w-[430px] h-dvh flex flex-col">
+        <header className="shrink-0 z-30 bg-surface/90 backdrop-blur-xl px-4 pt-safe-header pb-3 flex items-center justify-between border-b border-outline-variant/15">
           <button
             type="button"
             onClick={onClose}
-            className="text-on-surface-variant hover:text-on-surface text-base font-semibold px-2 py-1 rounded-lg active:scale-95 transition-all"
+            aria-label="返回錢包主頁"
+            className="inline-flex items-center gap-1 text-on-surface text-sm font-semibold pl-2 pr-3 py-1.5 rounded-full bg-surface-high hover:bg-surface-bright border border-outline-variant/30 active:scale-95 transition-all"
           >
-            完成
+            <ChevronLeft className="w-4 h-4" />
+            <span>返回</span>
           </button>
 
           <div className="flex items-center gap-1.5 bg-surface-high/90 px-3 py-1 rounded-full border border-outline-variant/25">
@@ -81,7 +88,7 @@ export function PassDetailSheet({
           </button>
         </header>
 
-        <main className="px-4 pt-4 flex flex-col gap-6">
+        <main className="flex-1 overflow-y-auto px-4 pt-4 pb-safe-sheet flex flex-col gap-6">
           <section
             aria-label="咖啡寄杯卡詳情"
             style={{
@@ -277,6 +284,14 @@ export function PassDetailSheet({
               </div>
             )}
           </section>
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full rounded-2xl bg-surface-high hover:bg-surface-bright border border-outline-variant/30 text-on-surface py-3.5 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>返回錢包主頁</span>
+          </button>
         </main>
       </div>
     </div>

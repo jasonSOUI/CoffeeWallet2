@@ -42,6 +42,7 @@ export default function App() {
     const ok = await wallet.redeemCoffee(task.item, task.quantity, task.note);
     if (ok) {
       setPendingRedeem(null);
+      setDetailItemId(null);
     }
   };
 

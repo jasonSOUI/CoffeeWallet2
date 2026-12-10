@@ -8,7 +8,10 @@ export function ToastContainer({ toasts }: ToastContainerProps) {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-[calc(100%-32px)] max-w-[380px] pointer-events-none">
+    <div
+      style={{ top: 'calc(56px + env(safe-area-inset-top))' }}
+      className="fixed left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-[calc(100%-32px)] max-w-[380px] pointer-events-none"
+    >
       {toasts.map((toast) => (
         <div
           key={toast.id}
