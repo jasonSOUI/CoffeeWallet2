@@ -89,7 +89,7 @@ export function PassDetailSheet({
         </header>
 
         <main className="flex-1 overflow-y-auto">
-          <div className="px-4 pt-4 pb-safe-sheet flex flex-col gap-6">
+          <div className="px-4 pt-3 pb-safe-sheet flex flex-col gap-4">
           <section
             aria-label="咖啡寄杯卡詳情"
             style={{
@@ -97,19 +97,19 @@ export function PassDetailSheet({
               color: style.textColor,
               borderTop: `1px solid ${style.topBorderColor}`,
             }}
-            className="relative shrink-0 rounded-pass p-5 pass-card-shadow overflow-hidden"
+            className="relative shrink-0 rounded-pass p-4 pass-card-shadow overflow-hidden"
           >
-            <div className="relative flex items-center justify-between mb-3">
+            <div className="relative flex items-center justify-between mb-2">
               <div
                 style={{
                   backgroundColor: style.badgeBg,
                   color: style.badgeText,
                   border: `1px solid ${style.badgeBorder}`,
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
               >
                 <Coffee className="w-3.5 h-3.5" />
-                <span className="text-xs font-semibold">{item.category || '咖啡系列'}</span>
+                <span className="text-[11px] font-semibold">{item.category || '咖啡系列'}</span>
               </div>
               <span
                 style={{ color: style.mutedTextColor }}
@@ -121,30 +121,30 @@ export function PassDetailSheet({
 
             <h1
               style={{ color: style.textColor }}
-              className="relative font-headline text-2xl font-bold tracking-tight"
+              className="relative font-headline text-xl font-bold tracking-tight"
             >
               {item.name}
             </h1>
 
-            <div className="relative my-6 flex flex-col items-center justify-center py-2">
+            <div className="relative my-3 flex items-baseline justify-center gap-1.5">
               <div
                 style={{ color: style.accentColor }}
-                className="font-headline font-extrabold text-7xl leading-none tracking-tight tabular-nums"
+                className="font-headline font-extrabold text-5xl leading-none tracking-tight tabular-nums"
               >
                 {remaining}
               </div>
               <div
                 style={{ color: style.mutedTextColor }}
-                className="mt-2 text-sm font-medium tracking-wider"
+                className="text-xs font-medium tracking-wider"
               >
                 杯可取用
               </div>
             </div>
 
-            <div style={{ borderTop: `1px solid ${style.dividerColor}` }} className="relative pt-3">
+            <div style={{ borderTop: `1px solid ${style.dividerColor}` }} className="relative pt-2.5">
               <div
                 style={{ backgroundColor: style.progressTrackBg }}
-                className="w-full h-2 rounded-full overflow-hidden mb-3"
+                className="w-full h-1.5 rounded-full overflow-hidden mb-2"
               >
                 <div
                   className="h-full rounded-full transition-all duration-500"
@@ -173,7 +173,7 @@ export function PassDetailSheet({
             </div>
           </section>
 
-          <section aria-label="快速取杯扣減" className="flex flex-col gap-3">
+          <section aria-label="快速取杯扣減" className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between px-1">
               <h2 className="text-xs font-semibold tracking-wider text-on-surface-variant">
                 快速取杯扣減
@@ -187,20 +187,20 @@ export function PassDetailSheet({
                   type="button"
                   disabled={mutating}
                   onClick={() => onRequestRedeem(item, 1, '出示卡片快速取杯')}
-                  className="w-full rounded-2xl bg-gradient-to-b from-primary to-primary-container text-on-primary py-4 px-5 shadow-lg shadow-primary/20 flex flex-col items-center justify-center active:scale-[0.98] disabled:opacity-50 transition-all"
+                  className="w-full rounded-2xl bg-gradient-to-b from-primary to-primary-container text-on-primary py-3 px-5 shadow-lg shadow-primary/20 flex flex-col items-center justify-center active:scale-[0.98] disabled:opacity-50 transition-all"
                 >
-                  <span className="font-headline text-xl font-extrabold tracking-tight">
+                  <span className="font-headline text-lg font-extrabold tracking-tight">
                     取 1 杯
                   </span>
                   <span className="text-[11px] font-medium opacity-85 mt-0.5">防手滑二次確認</span>
                 </button>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     disabled={mutating || remaining < 2}
                     onClick={() => onRequestRedeem(item, 2, '出示卡片快速取 2 杯')}
-                    className="rounded-xl bg-surface-high hover:bg-surface-bright border border-outline-variant/30 text-on-surface py-3.5 px-3 font-headline text-base font-bold active:scale-[0.97] disabled:opacity-40 transition-all"
+                    className="rounded-xl bg-surface-high hover:bg-surface-bright border border-outline-variant/30 text-on-surface py-2.5 px-3 font-headline text-base font-bold active:scale-[0.97] disabled:opacity-40 transition-all"
                   >
                     取 2 杯
                   </button>
@@ -208,7 +208,7 @@ export function PassDetailSheet({
                     type="button"
                     disabled={mutating}
                     onClick={() => onOpenCustomRedeem(item)}
-                    className="rounded-xl bg-surface-high hover:bg-surface-bright border border-outline-variant/30 text-on-surface py-3.5 px-3 text-xs font-semibold active:scale-[0.97] disabled:opacity-40 transition-all"
+                    className="rounded-xl bg-surface-high hover:bg-surface-bright border border-outline-variant/30 text-on-surface py-2.5 px-3 text-xs font-semibold active:scale-[0.97] disabled:opacity-40 transition-all"
                   >
                     自訂數量與門市備註
                   </button>
@@ -218,14 +218,14 @@ export function PassDetailSheet({
               <button
                 type="button"
                 onClick={() => onTopup(item)}
-                className="w-full rounded-2xl bg-primary text-on-primary py-4 px-5 font-bold text-sm active:scale-[0.98] transition-all"
+                className="w-full rounded-2xl bg-primary text-on-primary py-3.5 px-5 font-bold text-sm active:scale-[0.98] transition-all"
               >
                 此品項已喝完 · 立即再次加購
               </button>
             )}
           </section>
 
-          <section aria-label="此品項近期紀錄" className="flex flex-col gap-3">
+          <section aria-label="此品項近期紀錄" className="flex flex-col gap-2">
             <div className="flex items-center justify-between px-1">
               <h2 className="text-xs font-semibold tracking-wider text-on-surface-variant">
                 此品項近期紀錄
@@ -247,7 +247,7 @@ export function PassDetailSheet({
                   return (
                     <div
                       key={log.id}
-                      className="flex items-center justify-between gap-2 px-4 py-3.5"
+                      className="flex items-center justify-between gap-2 px-4 py-2.5"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-on-surface truncate">
